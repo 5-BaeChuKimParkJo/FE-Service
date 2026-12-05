@@ -38,21 +38,30 @@ version,newAuction)->{auctionUuid,status:created|reused}; source.command remains
 
 ### Task 2: Customer relist form
 
-Files: new types/auction/relisting.ts, libs/relisting.ts+test, actions/auction-service/relisting.ts+test;
+Files: new types/auction/relisting.ts, libs/relisting.ts (covered by action tests), actions/auction-service/relisting.ts+test;
 app/(minimalLayout)/mypage/sales/[auctionUuid]/relist/page.tsx and \_components/RelistAuctionForm.tsx;
 existing management page link; e2e/relisting.spec.ts, docs/seller-relisting.md.
 Consumes Task1 GET/POST exact wire contract, no source metadata input overrides.
 
 - [x] Action/parser tests RED then implement projected private DTOs, safe error messages.
 - [x] Add image preview/prefill/blank dates/confirmation/duplicate guard/manual refresh flow.
-- [ ] Full FE tests/checker/no-cache lint/types/build and desktop/mobile production fixture
+- [x] Full FE tests/checker/no-cache lint/types/build and desktop/mobile production fixture
       for submission/reuse/error/blocked/other user/duplicate clicks; inspect captures.
 
 ### Task 3: Review, publish and verify
 
-- [ ] Commit reviewed immutable ranges; one fresh read-only whole-change reviewer;
+- [x] Commit reviewed immutable ranges; one fresh read-only whole-change reviewer;
       Important/Critical fixes once RED->GREEN, record Minor and all judgment rulings.
-- [ ] Push backend first; actual disposable PG/Kafka CI, migration/GHCR/exact image Ready,
-      then FE CI/GHCR/rollout and Argo health; read-only live checks and preserve demo data.
-- [ ] Persist actual evidence/limits; docs commits skip duplicate CI, synced clean repos;
-      stop own preview and remove only owned scratch after ledger/path checks.
+- [x] Publish feature branches and draft PRs; actual PR CI PostgreSQL124/new15,
+      Kafka4/four builds and FE161/types/build passed. No images published or main changed.
+- [ ] DEPLOYMENT BLOCKED: existing production DB SELECT1 fails, Oracle workerNotReady,
+      account/search restarting before feature. Restore dependencies, merge backend first,
+      verify startup migration/GHCR/exact image Ready, then FE rollout and read-only live checks.
+- [x] Persist actual evidence/limits and verified feature commit CI links; docs-only commits
+      skip duplicate CI. Preview stopped; retain owned ledger for blocked deployment resumption.
+
+Ruling: approved publishing authority remains, but actual DB connectivity failure makes automatic
+main deployment unsuitable. Deliver reviewed draft BE PR65/FE PR27 with tested functional commits,
+not an attempted migration against an unavailable database. Scope cost: production feature and
+live checks remain pending. Documentation-only follow-up commits do not change tested code;
+if merge policy requires checks on their exact head, rerun required checks when restoring deployment.

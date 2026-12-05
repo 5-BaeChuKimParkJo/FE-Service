@@ -88,6 +88,22 @@ export default async function SellerManagementPage({
               </p>
             </section>
           )}
+          {['ended', 'cancelled'].includes(result.data.status) && (
+            <section className='rounded-xl border border-gray-200 bg-white p-4'>
+              <h2 className='font-semibold'>다시 출품하기</h2>
+              <p className='mt-2 text-sm leading-6 text-gray-500'>
+                입찰·거래 기록이 없는 종료·취소 경매는 기존 정보를 확인한 뒤 새
+                경매로 등록할 수 있습니다.
+              </p>
+              <Link
+                href={'/mypage/sales/' + auctionUuid + '/relist'}
+                prefetch={false}
+                className='mt-3 inline-flex min-h-11 items-center font-semibold text-primary-200'
+              >
+                재출품
+              </Link>
+            </section>
+          )}
           <section
             aria-label='판매자 변경 이력'
             className='rounded-xl border border-gray-200 bg-white p-4 sm:p-6'

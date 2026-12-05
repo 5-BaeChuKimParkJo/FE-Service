@@ -133,7 +133,11 @@ test.beforeAll(async () => {
   });
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
-    server.listen(34427, '127.0.0.1', resolve);
+    server.listen(
+      Number(process.env.SELLER_MANAGEMENT_MOCK_PORT ?? 34427),
+      '127.0.0.1',
+      resolve,
+    );
   });
 });
 test.afterAll(async () => {
